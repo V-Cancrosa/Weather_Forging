@@ -4,6 +4,11 @@
  */
 export const CHANGELOG = [
   {
+    version: "0.4.2",
+    en: ["Verified with Foundry VTT v14 Stable 13 (build 371)."],
+    pl: ["Sprawdzone z Foundry VTT v14 Stable 13 (build 371)."]
+  },
+  {
     version: "0.4.1",
     en: ["New cover image and a fuller module description."],
     pl: ["Nowa okładka modułu i pełniejszy opis."]
