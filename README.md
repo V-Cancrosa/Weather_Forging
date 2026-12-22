@@ -2,6 +2,10 @@
 
 ![Weather Forging](media/cover.webp)
 
+> **EN:** The sky is no painted ceiling. Winds drag clouds across the horizon, rain darkens the earth, snow gathers on the rooftops, and thunder tears the night apart. Even the fiercest storm ends at the shelter of a sound roof.
+>
+> **PL:** Niebo nie jest malowanym sklepieniem. Wiatr gna chmury przez horyzont, deszcz przyciemnia ziemię, śnieg osiada na dachach, a grzmot rozdziera noc. Nawet najzacieklejsza burza ustępuje pod osłoną solidnego dachu.
+
 Kinowa, niezależna od systemu pogoda dla **Foundry VTT v14**: efekty na mapie,
 interfejs reagujący na pogodę i stan pogody dostępny dla innych systemów
 i modułów.
