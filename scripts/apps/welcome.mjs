@@ -50,6 +50,14 @@ export class WelcomeWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     await game.settings.set(MODULE_ID, "lastWelcome", version);
   }
 
+  /** A player's window holds little, so it is only as tall as its content. */
+  _initializeApplicationOptions(options) {
+    const merged = super._initializeApplicationOptions(options);
+    if (!game.user?.isGM) merged.position = { ...merged.position, height: "auto" };
+    return merged;
+  }
+
+  /** The GM gets everything; a player gets the station and a page of its log. */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const lang = game.i18n.lang === "pl" ? "pl" : "en";

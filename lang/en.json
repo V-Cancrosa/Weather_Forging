@@ -105,6 +105,8 @@
       "Wind": "Wind",
       "Temperature": "Temperature",
       "PaneHint": "Pick the weather for the window. Your scene stays as it is.",
+      "LoreTitle": "From the station log",
+      "Lore": "The keepers wrote down more than wind and pressure here: they also noted what they heard in the blizzard. Someone tore those pages out later. One note is left: “Do not answer when it calls you by name.”",
       "QuickStart": "Quick start",
       "Step1": "Open the panel: <strong>Scene Controls → Lighting → cloud icon</strong>, or click the weather widget.",
       "Step2": "Pick a preset and a transition time. Set <strong>0 s</strong> to see the full effect instantly.",
