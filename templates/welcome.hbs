@@ -1,38 +1,65 @@
-<section class="wf-welcome">
-  <header class="wf-hero">
-    <div class="wf-hero-icons" aria-hidden="true">
-      <i class="fa-solid fa-sun"></i><i class="fa-solid fa-cloud-rain"></i><i class="fa-solid fa-snowflake"></i><i class="fa-solid fa-cloud-bolt"></i>
+<section class="wf-station">
+  <header class="wf-pane">
+    <canvas class="wf-pane-sky" role="img" aria-label="{{localize "WEATHERFORGING.Welcome.Pane"}}"></canvas>
+    <div class="wf-pane-title">
+      <h2>Weather Forging</h2>
+      <p>{{localize "WEATHERFORGING.Welcome.Tagline"}}</p>
     </div>
-    <h2>Weather Forging <span class="wf-version">v{{version}}</span></h2>
-    <p>{{localize "WEATHERFORGING.Welcome.Tagline"}}</p>
+    <span class="wf-version">v{{version}}</span>
   </header>
 
-  <h3><i class="fa-solid fa-rocket" inert></i> {{localize "WEATHERFORGING.Welcome.QuickStart"}}</h3>
-  <ol class="wf-steps">
-    <li>{{{localize "WEATHERFORGING.Welcome.Step1"}}}</li>
-    <li>{{{localize "WEATHERFORGING.Welcome.Step2"}}}</li>
-    <li>{{{localize "WEATHERFORGING.Welcome.Step3"}}}</li>
-    <li>{{{localize "WEATHERFORGING.Welcome.Step4"}}}</li>
-  </ol>
-
-  <h3><i class="fa-solid fa-star" inert></i> {{localize "WEATHERFORGING.Welcome.WhatsNew"}}</h3>
-  {{#each releases}}
-  <div class="wf-release {{#if latest}}latest{{/if}}">
-    <strong>v{{version}}</strong>
-    <ul>{{#each items}}<li>{{this}}</li>{{/each}}</ul>
+  <div class="wf-deck">
+    <figure class="wf-dial" data-dial="wind">
+      <svg viewBox="0 0 100 100" aria-hidden="true">{{#each windTicks}}<line x1="50" y1="{{#if major}}13{{else}}11{{/if}}" x2="50" y2="{{#if major}}22{{else}}16{{/if}}" transform="rotate({{angle}} 50 50)"/>{{/each}}<path d="M50 17 L52.6 56 L47.4 56 Z"/><circle cx="50" cy="50" r="5"/></svg>
+      <figcaption>{{localize "WEATHERFORGING.Welcome.Wind"}}<output>0 km/h</output></figcaption>
+    </figure>
+    <div class="wf-keys" role="group" aria-label="{{localize "WEATHERFORGING.Welcome.Pane"}}">
+      {{#each presets}}
+      <button type="button" data-wf-weather="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"><i class="{{icon}}" inert></i><span>{{label}}</span></button>
+      {{/each}}
+      <p>{{localize "WEATHERFORGING.Welcome.PaneHint"}}</p>
+    </div>
+    <figure class="wf-dial" data-dial="temperature">
+      <svg viewBox="0 0 100 100" aria-hidden="true">{{#each temperatureTicks}}<line x1="50" y1="{{#if major}}13{{else}}11{{/if}}" x2="50" y2="{{#if major}}22{{else}}16{{/if}}" transform="rotate({{angle}} 50 50)"/>{{/each}}<path d="M50 17 L52.6 56 L47.4 56 Z"/><circle cx="50" cy="50" r="5"/></svg>
+      <figcaption>{{localize "WEATHERFORGING.Welcome.Temperature"}}<output>0°C</output></figcaption>
+    </figure>
   </div>
-  {{/each}}
+
+  <article class="wf-log">
+    <h3>{{localize "WEATHERFORGING.Welcome.QuickStart"}}</h3>
+    <ol class="wf-steps">
+      <li>{{{localize "WEATHERFORGING.Welcome.Step1"}}}</li>
+      <li>{{{localize "WEATHERFORGING.Welcome.Step2"}}}</li>
+      <li>{{{localize "WEATHERFORGING.Welcome.Step3"}}}</li>
+      <li>{{{localize "WEATHERFORGING.Welcome.Step4"}}}</li>
+    </ol>
+  </article>
+
+  <div class="wf-telegraph">
+    <h3>{{localize "WEATHERFORGING.Welcome.WhatsNew"}}</h3>
+    <div class="wf-slot"></div>
+    <div class="wf-tape">
+      {{#each releases}}
+      <div class="wf-release {{#if latest}}latest{{/if}}">
+        <strong>v{{version}}</strong>
+        <ul>{{#each items}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+      {{/each}}
+    </div>
+  </div>
 
   <p class="wf-links">
     <a href="https://github.com/V-Cancrosa/Weather_Forging" target="_blank" rel="noopener"><i class="fa-brands fa-github" inert></i> GitHub</a>
     <a href="https://github.com/V-Cancrosa/Weather_Forging/issues" target="_blank" rel="noopener"><i class="fa-solid fa-bug" inert></i> {{localize "WEATHERFORGING.Welcome.Report"}}</a>
   </p>
+  <p class="wf-hint">{{localize "WEATHERFORGING.Welcome.Hint"}}</p>
 
   <footer class="wf-footer">
-    {{#if isGM}}
-    <button type="button" data-action="openPanel"><i class="fa-solid fa-cloud-sun-rain" inert></i> {{localize "WEATHERFORGING.Welcome.OpenPanel"}}</button>
-    {{/if}}
-    <button type="button" data-action="close"><i class="fa-solid fa-check" inert></i> {{localize "WEATHERFORGING.Welcome.Close"}}</button>
+    <div class="wf-switches">
+      {{#if isGM}}
+      <button type="button" data-action="openPanel"><i class="fa-solid fa-cloud-sun-rain" inert></i> {{localize "WEATHERFORGING.Welcome.OpenPanel"}}</button>
+      {{/if}}
+      <button type="button" class="wf-snow-switch" data-action="letItSnow"><i class="fa-solid fa-snowflake" inert></i> {{localize "WEATHERFORGING.Welcome.Close"}}</button>
+    </div>
   </footer>
-  <p class="wf-hint">{{localize "WEATHERFORGING.Welcome.Hint"}}</p>
 </section>

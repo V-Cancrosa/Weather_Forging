@@ -4,6 +4,11 @@
  */
 export const CHANGELOG = [
   {
+    version: "0.4.3",
+    en: ["New cover, icon and in-world description. No changes to game mechanics."],
+    pl: ["Nowy baner, ikona i diegetyczny opis. Bez zmian mechaniki."]
+  },
+  {
     version: "0.4.2",
     en: ["Verified with Foundry VTT v14 Stable 13 (build 371)."],
     pl: ["Sprawdzone z Foundry VTT v14 Stable 13 (build 371)."]
