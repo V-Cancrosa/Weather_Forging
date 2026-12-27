@@ -4,6 +4,11 @@
  */
 export const CHANGELOG = [
   {
+    version: "0.4.5",
+    en: ["The welcome window has a player version: the weather station and a page from its log. Quick start, news and links are for the GM only."],
+    pl: ["Okno powitalne ma wersję dla graczy: stacja pogodowa i kartka z jej dziennika. Szybki start, nowości i linki widzi tylko MG."]
+  },
+  {
     version: "0.4.4",
     en: ["New welcome window: a weather station with a live view of a valley where you can change the weather. No changes to game mechanics."],
     pl: ["Nowe okno powitalne: stacja pogodowa z żywym widokiem na dolinę, w której zmieniasz pogodę. Bez zmian mechaniki."]
