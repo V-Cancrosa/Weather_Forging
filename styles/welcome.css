@@ -1,0 +1,116 @@
+/* Weather Forging: the welcome window, a weather station's instrument case.
+   Selectors start with the window's id so that system and world themes don't repaint it. */
+
+#weather-forging-welcome .window-content {
+  position: relative; display: flex; flex-direction: column; min-height: 0; padding: 0; overflow: hidden; background: #1c242b;
+}
+#weather-forging-welcome .wf-snow-over { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+/* The rendered part and the station inside it share the window's height. */
+#weather-forging-welcome [data-application-part] { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+#weather-forging-welcome .wf-station {
+  --brass: #c9a25c;
+  --brass-dark: #7d5d2b;
+  --ink: #2a2620;
+  flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding: 14px 16px 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-color: var(--brass-dark) transparent;
+  color: #dbe3e8;
+  background: radial-gradient(120% 60% at 50% 0, #33404a, transparent), linear-gradient(#27313a, #171e24);
+}
+#weather-forging-welcome .wf-station > * { flex: none; }
+#weather-forging-welcome .wf-station :is(h2, h3) { border: none; text-transform: none; letter-spacing: 0; }
+#weather-forging-welcome .wf-station :focus-visible { outline: 2px solid #ffd88a; outline-offset: 2px; }
+
+/* ---- The window: brass frame, bolts, glass ---- */
+#weather-forging-welcome .wf-pane {
+  position: relative; height: 270px; border: 9px solid; border-color: #d9b670 #a37d3d #7d5d2b #bd9650; border-radius: 12px;
+  background: linear-gradient(#24406b, #86667a 55%, #d98f56 70%, #26301f 71%);
+  box-shadow: 0 0 0 1px #0a0d10, 0 5px 14px rgba(0, 0, 0, 0.6);
+}
+#weather-forging-welcome .wf-pane::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 12px; pointer-events: none;
+  background:
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 0 0 / 9px 9px no-repeat,
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 100% 0 / 9px 9px no-repeat,
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 0 100% / 9px 9px no-repeat,
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 100% 100% / 9px 9px no-repeat,
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 50% 0 / 9px 9px no-repeat,
+    radial-gradient(circle, #fbe6b4 0 1px, #6b4c1e 1.6px 3px, transparent 3.6px) 50% 100% / 9px 9px no-repeat;
+  box-shadow: inset 0 0 0 9px transparent, inset 0 0 12px 10px rgba(0, 0, 0, 0.42);
+}
+#weather-forging-welcome .wf-pane-sky { display: block; width: 100%; height: 100%; border-radius: 4px; }
+#weather-forging-welcome .wf-pane-title { position: absolute; left: 1.2rem; top: 1rem; max-width: 72%; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.6); pointer-events: none; }
+#weather-forging-welcome .wf-pane-title h2 { margin: 0; color: #fff; font-family: "Amiri", "Signika", serif; font-weight: 700; font-size: 2.5rem; line-height: 1; }
+#weather-forging-welcome .wf-pane-title p { margin: 0.3rem 0 0; line-height: 1.35; }
+#weather-forging-welcome .wf-version { position: absolute; right: 0.7rem; top: 0.5rem; color: #fff; text-shadow: 0 1px 2px #000; font-size: var(--font-size-12, 12px); }
+
+/* ---- The deck: two dials and the weather keys ---- */
+#weather-forging-welcome .wf-deck { display: grid; grid-template-columns: 6.6rem 1fr 6.6rem; align-items: center; gap: 0.9rem; padding: 0.9rem 0.2rem 1rem; }
+#weather-forging-welcome .wf-dial { --needle: -135deg; margin: 0; text-align: center; }
+#weather-forging-welcome .wf-dial svg {
+  display: block; width: 6.2rem; height: 6.2rem; margin: 0 auto; border: 5px solid; border-color: #dcb973 #9a7436 #7a5a28 #b8924c; border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.75), transparent 42%), #ece3cb; box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55);
+}
+#weather-forging-welcome .wf-dial line { stroke: var(--ink); stroke-width: 1.6; }
+#weather-forging-welcome .wf-dial path { fill: #b3301f; transform-origin: 50px 50px; transform: rotate(var(--needle)); }
+#weather-forging-welcome .wf-dial circle { fill: var(--brass-dark); }
+#weather-forging-welcome .wf-dial figcaption { margin-top: 0.4rem; font-size: var(--font-size-12, 12px); line-height: 1.3; color: #b9c5cd; }
+#weather-forging-welcome .wf-dial output { display: block; color: #fff; font-size: var(--font-size-14, 14px); font-weight: 700; }
+#weather-forging-welcome .wf-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+#weather-forging-welcome .wf-keys button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; width: auto; height: 3.4rem; margin: 0; padding: 0.3rem;
+  border: 1px solid #0b0f13; border-radius: 5px; background: linear-gradient(#4a5863, #303b44); color: #e3eaee; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 0 #0b0f13;
+  font: inherit; font-size: var(--font-size-13, 13px); line-height: 1.1; cursor: pointer;
+}
+#weather-forging-welcome .wf-keys button i { margin: 0; font-size: 1.15rem; color: #a9bac6; }
+#weather-forging-welcome .wf-keys button:hover { background: linear-gradient(#5b6b77, #3b4852); }
+#weather-forging-welcome .wf-keys button[aria-pressed="true"] { transform: translateY(3px); background: linear-gradient(#26303a, #2f3b45); box-shadow: inset 0 2px 5px #0b0f13; color: #ffe2a3; }
+#weather-forging-welcome .wf-keys button[aria-pressed="true"] i { color: #ffc95e; filter: drop-shadow(0 0 6px rgba(255, 180, 60, 0.8)); }
+#weather-forging-welcome .wf-keys p { grid-column: 1 / -1; margin: 0.35rem 0 0; font-size: var(--font-size-12, 12px); line-height: 1.3; text-align: center; color: #b9c5cd; }
+
+/* ---- The log: a ruled page under a brass clip ---- */
+#weather-forging-welcome .wf-log {
+  position: relative; margin: 0.6rem 0.3rem 0; padding: 1.3rem 1.3rem 0.5rem 3.4rem; color: var(--ink); line-height: 1.6rem;
+  background: linear-gradient(90deg, transparent 2.6rem, rgba(186, 60, 44, 0.45) 2.6rem calc(2.6rem + 1px), transparent calc(2.6rem + 1px)), repeating-linear-gradient(transparent 0 calc(1.6rem - 1px), rgba(58, 96, 130, 0.26) calc(1.6rem - 1px) 1.6rem) 0 1.15rem, #f1e9d4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+#weather-forging-welcome .wf-log::before { content: ""; position: absolute; left: 50%; top: -9px; width: 5.5rem; height: 20px; margin-left: -2.75rem; border-radius: 4px 4px 9px 9px; background: linear-gradient(#e6c786, #a37d3d 60%, #7d5d2b); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+#weather-forging-welcome .wf-log h3 { margin: 0; color: var(--ink); font-family: "Amiri", "Signika", serif; font-weight: 700; font-size: 1.5rem; line-height: 1.6rem; }
+#weather-forging-welcome .wf-log ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+#weather-forging-welcome .wf-log li { position: relative; margin: 0; padding: 0; counter-increment: step; }
+#weather-forging-welcome .wf-log li::before { content: counter(step); position: absolute; left: -2rem; width: 1rem; text-align: center; font-weight: 700; color: #b3301f; }
+#weather-forging-welcome .wf-log strong { color: #14395c; }
+
+/* ---- The telegraph: news on paper tape ---- */
+#weather-forging-welcome .wf-telegraph { margin: 1.2rem 0.3rem 0; }
+#weather-forging-welcome .wf-telegraph h3 { margin: 0 0 0.35rem; color: #f0e2c2; font-family: "Amiri", "Signika", serif; font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+#weather-forging-welcome .wf-slot { position: relative; z-index: 1; height: 13px; border-radius: 7px; background: linear-gradient(#0a0d10 45%, #55626c); box-shadow: 0 0 0 2px var(--brass-dark), 0 4px 6px rgba(0, 0, 0, 0.55); }
+#weather-forging-welcome .wf-tape {
+  margin: -6px 0.9rem 0; padding: 1.1rem 1.6rem 0.9rem; color: var(--ink); font-family: "Courier Prime", monospace; line-height: 1.45;
+  background: radial-gradient(circle at 0.65rem 10px, #1c242b 0 3px, transparent 3.6px) 0 0 / 100% 20px, radial-gradient(circle at calc(100% - 0.65rem) 10px, #1c242b 0 3px, transparent 3.6px) 0 0 / 100% 20px, #f4ecd3;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 97% 100%, 93% calc(100% - 6px), 88% calc(100% - 1px), 82% calc(100% - 7px), 76% calc(100% - 2px), 69% calc(100% - 6px), 61% 100%, 54% calc(100% - 5px), 46% calc(100% - 1px), 39% calc(100% - 7px), 31% calc(100% - 2px), 24% calc(100% - 6px), 16% 100%, 9% calc(100% - 5px), 4% calc(100% - 1px), 0 calc(100% - 6px));
+  animation: wf-feed 1.5s steps(26) 0.5s backwards;
+}
+@keyframes wf-feed { from { margin-bottom: -5rem; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } to { margin-bottom: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+#weather-forging-welcome .wf-release + .wf-release { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed rgba(42, 38, 32, 0.5); }
+#weather-forging-welcome .wf-release strong { color: var(--ink); }
+#weather-forging-welcome .wf-release.latest strong { color: #b3301f; font-size: 1.15em; }
+#weather-forging-welcome .wf-release ul { margin: 0.15rem 0 0; padding-left: 1.2rem; }
+#weather-forging-welcome .wf-release li { margin: 0.1rem 0; }
+
+/* ---- Switches ---- */
+#weather-forging-welcome .wf-station .wf-footer { position: sticky; bottom: 0; z-index: 2; display: block; margin: auto -16px 0; padding: 0.75rem 16px 0.9rem; border-top: 2px solid #0b0f13; background: linear-gradient(#36434d, #242e36); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -7px 12px rgba(0, 0, 0, 0.3); }
+#weather-forging-welcome .wf-links { display: flex; justify-content: center; gap: 1.4rem; margin: 1rem 0 0; }
+#weather-forging-welcome .wf-links a { color: #ffd88a; }
+#weather-forging-welcome .wf-switches { display: flex; gap: 0.7rem; }
+#weather-forging-welcome .wf-switches button {
+  flex: 1; width: auto; height: auto; margin: 0; padding: 0.55rem 0.8rem; border: 1px solid #0b0f13; border-radius: 5px; background: linear-gradient(#dfbd79, #a57d3b); color: #231803; font-weight: 700; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.6), 0 3px 0 #0b0f13;
+}
+#weather-forging-welcome .wf-switches .wf-snow-switch { background: linear-gradient(#e6f0f8, #a3bace); color: #12283b; }
+#weather-forging-welcome .wf-switches button:hover { filter: brightness(1.1); }
+#weather-forging-welcome .wf-switches button:is(:active, :disabled) { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); opacity: 1; }
+#weather-forging-welcome .wf-hint { margin: 0.55rem 0 1rem; font-size: var(--font-size-12, 12px); line-height: 1.3; text-align: center; color: #b9c5cd; }
+
+@media (prefers-reduced-motion: reduce) {
+  #weather-forging-welcome .wf-tape { animation: none; }
+}

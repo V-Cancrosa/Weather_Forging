@@ -27,7 +27,8 @@
     "scripts/module.mjs"
   ],
   "styles": [
-    "styles/weather-forging.css"
+    "styles/weather-forging.css",
+    "styles/welcome.css"
   ],
   "languages": [
     {
