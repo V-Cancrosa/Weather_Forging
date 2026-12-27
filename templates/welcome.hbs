@@ -25,6 +25,7 @@
     </figure>
   </div>
 
+  {{#if isGM}}
   <article class="wf-log">
     <h3>{{localize "WEATHERFORGING.Welcome.QuickStart"}}</h3>
     <ol class="wf-steps">
@@ -53,6 +54,12 @@
     <a href="https://github.com/V-Cancrosa/Weather_Forging/issues" target="_blank" rel="noopener"><i class="fa-solid fa-bug" inert></i> {{localize "WEATHERFORGING.Welcome.Report"}}</a>
   </p>
   <p class="wf-hint">{{localize "WEATHERFORGING.Welcome.Hint"}}</p>
+  {{else}}
+  <article class="wf-log wf-lore">
+    <h3>{{localize "WEATHERFORGING.Welcome.LoreTitle"}}</h3>
+    <p>{{localize "WEATHERFORGING.Welcome.Lore"}}</p>
+  </article>
+  {{/if}}
 
   <footer class="wf-footer">
     <div class="wf-switches">

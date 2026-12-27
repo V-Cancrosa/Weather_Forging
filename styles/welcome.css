@@ -78,6 +78,8 @@
 #weather-forging-welcome .wf-log ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 #weather-forging-welcome .wf-log li { position: relative; margin: 0; padding: 0; counter-increment: step; }
 #weather-forging-welcome .wf-log li::before { content: counter(step); position: absolute; left: -2rem; width: 1rem; text-align: center; font-weight: 700; color: #b3301f; }
+#weather-forging-welcome .wf-lore { margin-bottom: 1.2rem; }
+#weather-forging-welcome .wf-lore p { margin: 0; color: var(--ink); }
 #weather-forging-welcome .wf-log strong { color: #14395c; }
 
 /* ---- The telegraph: news on paper tape ---- */
